@@ -1,0 +1,9 @@
+.build/
+build/
+DerivedData/
+*.xcodeproj
+.DS_Store
+e2e/swoop-driver
+e2e/Harness.app/
+e2e/*.log
+.build-release/

@@ -1,0 +1,98 @@
+name: Swoop
+options:
+  bundleIdPrefix: app.useswoop
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+
+# Sparkle is deliberately not linked yet: under the sandbox it needs the
+# network.client entitlement, the in-framework XPC services and a real Developer ID
+# signature (XPC does not work ad-hoc signed). Linking a framework with XPC services
+# into a sandboxed bundle with zero call sites is a liability, so it waits for signing.
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    exactVersion: "2.4.0"
+
+targets:
+  Swoop:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+      - path: ../LICENSE
+        buildPhase: resources
+      - path: ../THIRD-PARTY-NOTICES.md
+        buildPhase: resources
+    dependencies:
+      - package: KeyboardShortcuts
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: $(SWOOP_DISPLAY_NAME)
+        CFBundleName: $(SWOOP_DISPLAY_NAME)
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "55"
+        CFBundleIconFile: AppIcon
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "© 2026 buildbyryan"
+        NSPrincipalClass: NSApplication
+        NSServices:
+          - NSMenuItem:
+              default: Add selected files to Swoop
+              zh_CN: 添加选定文件到 Swoop
+              zh_Hans: 添加选定文件到 Swoop
+            NSMessage: addToSwoop
+            NSPortName: Swoop
+            NSRequiredContext: {}
+            NSReturnTypes: []
+            NSSendFileTypes:
+              - com.apple.alias-file
+              - public.directory
+              - public.folder
+              - public.file-url
+            NSSendTypes:
+              - com.apple.alias-file
+              - public.directory
+              - public.folder
+              - public.file-url
+    entitlements:
+      path: Swoop.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
+    settings:
+      base:
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+      # Two identities: Release is the app people install ("Swoop", app.useswoop.swoop);
+      # Debug is "Swoop Dev" with its own bundle id, sandbox container and log, so
+      # development never touches the release build that is in daily use.
+      #
+      # The bundle id is part of every security-scoped bookmark on the shelf and of
+      # the container path; changing it orphans every user's shelf. Do not change it.
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: app.useswoop.swoop.dev
+          SWOOP_DISPLAY_NAME: Swoop Dev
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: app.useswoop.swoop
+          SWOOP_DISPLAY_NAME: Swoop
+          # Strip the shipped binary (2026-09-25). `xcodebuild build` leaves post-processing off,
+          # so the symbol table and debug map stay in (4.9 MB installed instead of 2.8, plus
+          # build-machine paths). The dSYM is still produced; scripts/release.sh keeps it.
+          DEPLOYMENT_POSTPROCESSING: YES
+          STRIP_INSTALLED_PRODUCT: YES
+          DEAD_CODE_STRIPPING: YES
+    scheme:
+      testTargets: []
+      gatherCoverageData: false

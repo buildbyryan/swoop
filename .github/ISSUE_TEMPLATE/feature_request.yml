@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest something Swoop should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do that Swoop makes hard today?
+      description: The workflow matters more than the feature name. "I drag screenshots from X to Y ten times a day and …"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Swoop to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you handle it now?
+      description: Another app, a workaround, or nothing
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I read the design decisions section of the README and this is not already ruled out there

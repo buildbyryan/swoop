@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in Swoop does not behave the way it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A log excerpt makes most drag-and-drop bugs a one-look fix, so please include one if you can.
+  - type: input
+    id: version
+    attributes:
+      label: Swoop version
+      description: Menu bar icon → Settings… → the version line at the bottom
+      placeholder: "1.0.0 (55)"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: "macOS 15.6, MacBook Pro M3"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you dragged, from which app, and what Swoop did or did not do
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start dragging a file in Finder
+        2. Move toward the right edge of the primary display
+        3. …
+  - type: dropdown
+    id: displays
+    attributes:
+      label: Display setup
+      options:
+        - Single display
+        - Multiple displays (shelf on the primary display)
+        - Full-screen app / Spaces involved
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt (optional)
+      description: |
+        Run this in Terminal right after the problem happens and paste the output:
+        `tail -n 60 ~/Library/Containers/app.useswoop.swoop/Data/Library/Logs/swoop.log`
+      render: text
