@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. A log excerpt makes most drag-and-drop bugs a one-look fix, so please include one if you can.
+        Bug reports are public. Describe how to reproduce the issue using a fictional, non-sensitive example. Do not include raw logs, personal file names, private text, or URLs.
   - type: input
     id: version
     attributes:
@@ -50,11 +50,3 @@ body:
         - Single display
         - Multiple displays (shelf on the primary display)
         - Full-screen app / Spaces involved
-  - type: textarea
-    id: log
-    attributes:
-      label: Log excerpt (optional)
-      description: |
-        Run this in Terminal right after the problem happens and paste the output:
-        `tail -n 60 ~/Library/Containers/app.useswoop.swoop/Data/Library/Logs/swoop.log`
-      render: text
